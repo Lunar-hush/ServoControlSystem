@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/theme">
+        <file alias="dark.qss">../src/theme/dark.qss</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <file alias="down_arrow.svg">icons/down_arrow.svg</file>
+        <file alias="up_arrow.svg">icons/up_arrow.svg</file>
+        <file alias="check.svg">icons/check.svg</file>
+        <file alias="nav_command.png">icons/nav_command.png</file>
+        <file alias="nav_test.svg">icons/nav_test.svg</file>
+        <file alias="nav_param.svg">icons/nav_param.svg</file>
+        <file alias="nav_replay.svg">icons/nav_replay.svg</file>
+        <file alias="app_icon.png">icons/app_icon.png</file>
+    </qresource>
+</RCC>

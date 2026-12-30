@@ -1,0 +1,183 @@
+{
+  "_comment": "伺服测试参数出厂默认配置（只读底稿，随程序分发；客户现场配置写回 test_ui_params.json）",
+  "_comment_desc": "本文件是出厂默认底稿，程序首次运行时自动复制为 test_ui_params.json；更新程序只替换本文件，不会覆盖用户现场配置",
+  "_version": "1.0",
+  "_version_desc": "配置文件版本号",
+
+  "position_accuracy_test": {
+    "_description": "位置精度测试参数",
+    "level1": {
+      "_description": "一级伺服的位置精度测试参数",
+      "min_mm": -85,
+      "min_mm_desc": "量程下限(mm)",
+      "max_mm": 85,
+      "max_mm_desc": "量程上限(mm)",
+      "step_mm": 5,
+      "step_mm_desc": "步进量(mm)"
+    },
+    "level2": {
+      "_description": "二级伺服的位置精度测试参数",
+      "min_mm": -44,
+      "min_mm_desc": "量程下限(mm)",
+      "max_mm": 44,
+      "max_mm_desc": "量程上限(mm)",
+      "step_mm": 5,
+      "step_mm_desc": "步进量(mm)"
+    },
+    "stability_timeout_ms": 30000,
+    "stability_timeout_ms_desc": "位置稳定判定超时时间(ms)",
+    "stability_check_interval_ms": 50,
+    "stability_check_interval_ms_desc": "位置稳定判定检查间隔(ms)"
+  },
+
+  "step_response_test": {
+    "_description": "阶跃响应测试参数",
+    "step_start_mm": 0,
+    "step_start_mm_desc": "阶跃起始位置(mm)",
+    "step_target_mm": 5,
+    "step_target_mm_desc": "阶跃目标位置(mm)",
+    "steady_error_percent": 3.0,
+    "steady_error_percent_desc": "稳态误差判定百分比(%)",
+    "steady_window_ms": 200,
+    "steady_window_ms_desc": "稳态判定窗口时间(ms)",
+    "deadband_mm": 0.05,
+    "deadband_mm_desc": "位置死区(mm)",
+    "detection_threshold_mm": 0.05,
+    "detection_threshold_mm_desc": "阶跃触发检测阈值(mm)"
+  },
+
+  "sweep_test": {
+    "_description": "扫频(系统频宽)测试参数",
+    "cycle": 5,
+    "cycle_desc": "每个频点的扫频周期数",
+    "offset_amplitude_pairs_level1": [
+      {"offset_mm": -50, "amplitudes_mm": [5.0]},
+      {"offset_mm":   0, "amplitudes_mm": [2.5]},
+      {"offset_mm":  50, "amplitudes_mm": [5.0]}
+    ],
+    "offset_amplitude_pairs_level1_desc": "一级伺服偏置-幅值配对列表；元素含义：offset_mm=偏置位置(mm), amplitudes_mm=该偏置下的幅值列表(mm)",
+    "offset_amplitude_pairs_level2": [
+      {"offset_mm": -25, "amplitudes_mm": [5.0]},
+      {"offset_mm":   0, "amplitudes_mm": [2.5]},
+      {"offset_mm":  25, "amplitudes_mm": [5.0]},
+      {"offset_mm":  35, "amplitudes_mm": [5.0]}
+    ],
+    "offset_amplitude_pairs_level2_desc": "二级伺服偏置-幅值配对列表；元素含义：offset_mm=偏置位置(mm), amplitudes_mm=该偏置下的幅值列表(mm)",
+    "frequency_bands": [
+      { "start_hz": 0.1, "end_hz": 0.2, "step_hz": 0.1 },
+      { "start_hz": 0.5, "end_hz": 0.8, "step_hz": 0.3 },
+      { "start_hz": 1.0, "end_hz": 1.4, "step_hz": 0.3 },
+      { "start_hz": 1.5, "end_hz": 6.0, "step_hz": 0.5 }
+    ],
+    "frequency_bands_desc": "扫频频段列表；元素含义：start_hz=起始频率(Hz), end_hz=终止频率(Hz), step_hz=频率步长(Hz)"
+  },
+
+  "static_characteristics_test": {
+    "_description": "静态特性测试参数",
+    "amplitude_mm": 85.0,
+    "amplitude_mm_desc": "正弦波形幅值(mm)",
+    "frequency_hz": 0.01,
+    "frequency_hz_desc": "正弦波形频率(Hz)",
+    "cycles": 3,
+    "cycles_desc": "正弦周期数",
+    "offset_mm": 0.0,
+    "offset_mm_desc": "正弦波形偏置(mm)"
+  },
+
+  "three_mode_test": {
+    "_description": "三模测试参数",
+    "target_position_mm": 0.0,
+    "target_position_mm_desc": "三模测试目标位置(mm)"
+  },
+
+  "sine_cycle_test": {
+    "_description": "正弦循环测试参数(含正弦指令配置)",
+    "ipm_temp_threshold_c": 110.0,
+    "ipm_temp_threshold_c_desc": "IPM 过温保护阈值(°C)",
+    "rest_time_s": 1800,
+    "rest_time_s_desc": "循环间休息时间(s)",
+    "amplitude_mm": 5.0,
+    "amplitude_mm_desc": "正弦幅值(mm)",
+    "frequency_hz": 0.5,
+    "frequency_hz_desc": "正弦频率(Hz)",
+    "cycles": 5,
+    "cycles_desc": "正弦周期数",
+    "offset_mm": 0.0,
+    "offset_mm_desc": "正弦偏置(mm)"
+  },
+
+  "rs485_test": {
+    "_description": "RS485 通信测试参数",
+    "baud_rate": 921600,
+    "baud_rate_desc": "RS485 波特率(bps)",
+    "frame_interval_ms": 10,
+    "frame_interval_ms_desc": "测试帧发送间隔(ms)",
+    "packet_length": 64,
+    "packet_length_desc": "测试数据包长度(字节)",
+    "total_packets": 1000,
+    "total_packets_desc": "测试总包数"
+  },
+
+  "power_config": {
+    "_description": "综控机电源配置(电压/电流/过压/过流按电源类型记录)",
+    "voltage_28v": 28.00,
+    "voltage_28v_desc": "28V 电源电压(V)，点\"设置电源\"时写回",
+    "voltage_270v": 270.00,
+    "voltage_270v_desc": "270V 电源电压(V)，点\"设置电源\"时写回",
+    "current_default": 1.0,
+    "current_default_desc": "电源电流设定值(A)（兼容旧键，不再使用）",
+    "current_default_28v": 1.0,
+    "current_default_28v_desc": "28V 电源电流(A)，点\"设置电源\"时写回",
+    "current_default_270v": 1.0,
+    "current_default_270v_desc": "270V 电源电流(A)，点\"设置电源\"时写回",
+    "over_voltage_28v": 40.0,
+    "over_voltage_28v_desc": "28V 过压阈值(V)，点\"设置电源\"时写回",
+    "over_voltage_270v": 500.0,
+    "over_voltage_270v_desc": "270V 过压阈值(V)，点\"设置电源\"时写回",
+    "over_current_28v": 4.0,
+    "over_current_28v_desc": "28V 过流阈值(A)，点\"设置电源\"时写回",
+    "over_current_270v": 200.0,
+    "over_current_270v_desc": "270V 过流阈值(A)，点\"设置电源\"时写回"
+  },
+
+  "tdp6200": {
+    "_description": "TDP6200 直流电源参数",
+    "target_voltage": 24.00,
+    "target_voltage_desc": "目标输出电压(V)，点\"开启输出\"时写回",
+    "max_voltage": 30.00,
+    "max_voltage_desc": "输出电压上限(V)",
+    "target_current": 5.00,
+    "target_current_desc": "目标输出电流(A)，点\"开启输出\"时写回",
+    "max_current": 10.00,
+    "max_current_desc": "输出电流上限(A)",
+    "last_com": "",
+    "last_com_desc": "上次连接的串口号(下次启动优先选中)"
+  },
+
+  "udp_network": {
+    "_description": "综控机 UDP 网络配置",
+    "enabled": false,
+    "enabled_desc": "是否启用综控机 UDP 连接(对应登录页综控机勾选框)",
+    "local_ip": "192.168.12.10",
+    "local_ip_desc": "上位机(本机) IP",
+    "local_port": 10,
+    "local_port_desc": "上位机(本机) 端口",
+    "remote_ip": "192.168.12.30",
+    "remote_ip_desc": "综控机 IP",
+    "remote_port": 30,
+    "remote_port_desc": "综控机端口"
+  },
+
+  "login_settings": {
+    "_description": "登录页配置(串口选择/波特率/设备编号/伺服等级)",
+    "serial": [
+      {"port": "", "baud": "921600", "sn": "SN1", "enabled": true},
+      {"port": "", "baud": "115200", "sn": "SN2", "enabled": false},
+      {"port": "", "baud": "921600", "sn": "SN3", "enabled": false},
+      {"port": "", "baud": "115200", "sn": "SN4", "enabled": false}
+    ],
+    "serial_desc": "串口1~4配置列表；元素含义：port=串口号(记上次用的COM号), baud=波特率, sn=设备编号, enabled=该路是否勾选启用",
+    "servo_level": 1,
+    "servo_level_desc": "伺服等级(1=一级, 2=二级)"
+  }
+}
